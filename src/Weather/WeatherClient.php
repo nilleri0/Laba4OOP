@@ -49,6 +49,27 @@ class WeatherClient
         );
     }
 
+    public function getWeek(City $city): array
+    {
+        $data = $this->requestWeather($city, [
+            'daily' => 'temperature_2m_min,temperature_2m_max,wind_speed_10m_max,weather_code',
+            'forecast_days' => 7,
+        ]);
+        $daily = $data['daily'] ?? throw new ApiException('В ответе нет прогноза.');
+
+        $days = [];
+        foreach ($daily['time'] as $index => $date) {
+            $days[] = new DayForecast(
+                $date,
+                (float)$daily['temperature_2m_min'][$index],
+                (float)$daily['temperature_2m_max'][$index],
+                (float)$daily['wind_speed_10m_max'][$index],
+                (int)$daily['weather_code'][$index]
+            );
+        }
+        return $days;
+    }
+
     private function requestWeather(City $city, array $parameters): array
     {
         $parameters['latitude'] = $city->getLatitude();

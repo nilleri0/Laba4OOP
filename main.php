@@ -6,9 +6,10 @@ require_once __DIR__ . '/src/Config/EnvFile.php';
 require_once __DIR__ . '/src/Http/ApiException.php';
 require_once __DIR__ . '/src/Http/HttpClient.php';
 require_once __DIR__ . '/src/Weather/City.php';
+require_once __DIR__ . '/src/Weather/DayForecast.php';
 require_once __DIR__ . '/src/Weather/CurrentWeather.php';
 require_once __DIR__ . '/src/Weather/WeatherClient.php';
-
+require_once __DIR__ . '/src/Weather/WeatherFormatter.php';
 
 $env = new src\Config\EnvFile(__DIR__ . '/.env');
 $token = $env->get('TELEGRAM_TOKEN');
@@ -20,5 +21,7 @@ if ($token === '') {
 $http = new src\Http\HttpClient();
 
 $weather = new src\Weather\WeatherClient($http);
-$city = $weather->findCity('Кострома');
-echo $city->getTitle() . ': ' . $weather->getCurrent($city)->getTemperature() . PHP_EOL;
+$formatter = new src\Weather\WeatherFormatter();
+$city = $weather->findCity('Костро');
+echo $formatter->formatCurrent($city, $weather->getCurrent($city)) . PHP_EOL . PHP_EOL;
+echo $formatter->formatWeek($city, $weather->getWeek($city)) . PHP_EOL;
