@@ -5,6 +5,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/src/Config/EnvFile.php';
 require_once __DIR__ . '/src/Http/ApiException.php';
 require_once __DIR__ . '/src/Http/HttpClient.php';
+require_once __DIR__ . '/src/Weather/City.php';
+require_once __DIR__ . '/src/Weather/CurrentWeather.php';
+require_once __DIR__ . '/src/Weather/WeatherClient.php';
 
 
 $env = new src\Config\EnvFile(__DIR__ . '/.env');
@@ -16,9 +19,6 @@ if ($token === '') {
 
 $http = new src\Http\HttpClient();
 
-$answer = $http->get('https://api.open-meteo.com/v1/forecast', [
-    'latitude' => 59.57,
-    'longitude' => 30.31,
-    'current' => 'temperature_2m',
-]);
-echo 'Температура: ' . $answer['current']['temperature_2m'] . PHP_EOL;
+$weather = new src\Weather\WeatherClient($http);
+$city = $weather->findCity('Кострома');
+echo $city->getTitle() . ': ' . $weather->getCurrent($city)->getTemperature() . PHP_EOL;
