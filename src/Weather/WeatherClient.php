@@ -35,9 +35,6 @@ class WeatherClient
         );
     }
 
-    /**
-     * @throws ApiException
-     */
     public function getCurrent(City $city): CurrentWeather
     {
         $data = $this->requestWeather($city, [
