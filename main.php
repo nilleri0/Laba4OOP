@@ -11,6 +11,7 @@ require_once __DIR__ . '/src/Weather/CurrentWeather.php';
 require_once __DIR__ . '/src/Weather/WeatherClient.php';
 require_once __DIR__ . '/src/Weather/WeatherFormatter.php';
 require_once __DIR__ . '/src/Telegram/TelegramClient.php';
+require_once __DIR__ . '/src/WeatherBot.php';
 
 $env = new src\Config\EnvFile(__DIR__ . '/.env');
 $token = $env->get('TELEGRAM_TOKEN');
@@ -21,5 +22,9 @@ if ($token === '') {
 
 $http = new src\Http\HttpClient();
 
-$telegram = new src\Telegram\TelegramClient($http, $token);
-echo 'Бот: @' . $telegram->getBotName() . PHP_EOL;
+$bot = new src\WeatherBot(
+    new src\Telegram\TelegramClient($http, $token),
+    new src\Weather\WeatherClient($http),
+    new src\Weather\WeatherFormatter()
+);
+$bot->run();
