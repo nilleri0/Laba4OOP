@@ -2,8 +2,6 @@
 
 namespace Config;
 
-namespace src\Config;
-
 class EnvFile
 {
     private array $values = [];
