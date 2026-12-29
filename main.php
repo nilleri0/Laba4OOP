@@ -10,6 +10,7 @@ require_once __DIR__ . '/src/Weather/DayForecast.php';
 require_once __DIR__ . '/src/Weather/CurrentWeather.php';
 require_once __DIR__ . '/src/Weather/WeatherClient.php';
 require_once __DIR__ . '/src/Weather/WeatherFormatter.php';
+require_once __DIR__ . '/src/Telegram/TelegramClient.php';
 
 $env = new src\Config\EnvFile(__DIR__ . '/.env');
 $token = $env->get('TELEGRAM_TOKEN');
@@ -20,8 +21,5 @@ if ($token === '') {
 
 $http = new src\Http\HttpClient();
 
-$weather = new src\Weather\WeatherClient($http);
-$formatter = new src\Weather\WeatherFormatter();
-$city = $weather->findCity('Костро');
-echo $formatter->formatCurrent($city, $weather->getCurrent($city)) . PHP_EOL . PHP_EOL;
-echo $formatter->formatWeek($city, $weather->getWeek($city)) . PHP_EOL;
+$telegram = new src\Telegram\TelegramClient($http, $token);
+echo 'Бот: @' . $telegram->getBotName() . PHP_EOL;
